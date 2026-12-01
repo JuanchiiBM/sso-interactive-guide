@@ -7,6 +7,8 @@ resumen: Te dan tamaños y cantidades; te piden cuántos bits tiene cada campo d
 trampas:
   - '**Bits no es tamaño:** 64 frames = 2<sup>6</sup>, así que son 6 bits, no 64 / 2.'
   - '**Contá bien el exponente:** 16 KiB = 2<sup>4</sup> × 2<sup>10</sup> = **2<sup>14</sup>**, no 2<sup>13</sup>.'
+  - '**Se cuenta desde 0:** 4 segmentos van del 0 al 3, así que son 2 bits. Que el 4 se escriba `100` no importa: no hay segmento 4.'
+  - '**Los bits salen de cantidades, no de cómo está escrita una dirección:** `C0FFh` tiene 4 dígitos, pero eso no dice que la DL sea de 16 bits.'
   - '**Releé los datos de cada ejercicio:** el tamaño de página del inciso anterior no vale en este.'
 teoria:
   - cuántos-bits-tiene-cada-dirección
