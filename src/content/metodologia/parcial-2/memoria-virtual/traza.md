@@ -5,6 +5,9 @@ orden: 3
 reconocer: da un estado (frames, U, M, puntero) y una secuencia de referencias, y pide cómo queda
 resumen: Te dan el estado de los frames y las referencias; te piden la traza con PF, víctimas y accesos a disco.
 trampas:
+  - '**Leer el frame de una fila con P = 0:** es dato viejo. Esa página no está: es un PF.'
+  - '**Elegir víctima con un frame libre:** si el proceso todavía tiene un frame asignado sin página, la nueva entra ahí sin correr el algoritmo.'
+  - '**LRU con el número más grande:** TUR / acc es la hora del último uso; sale el más chico. Un hit lo pisa con el instante actual.'
   - '**Correr el algoritmo en un hit:** en un hit solo se pone U = 1 (y M = 1 si escribe); el puntero no se mueve.'
   - '**Borrar la M:** el Clock solo baja la U; la M nunca.'
   - '**Tocar frames que el puntero no recorrió:** quedan igual.'
@@ -20,8 +23,8 @@ teoria:
 
 ### Receta
 
-0. **El algoritmo solo corre en un PF.** En un hit: U = 1 (y M = 1 si es escritura), y el puntero no se mueve.
-1. **FIFO** saca la cargada hace más tiempo; **LRU**, la usada hace más tiempo.
+0. **El algoritmo solo corre en un PF** (P = 0) **y si no hay frame libre.** En un hit: U = 1 (y M = 1 si es escritura), y el puntero no se mueve.
+1. **FIFO** saca la cargada hace más tiempo; **LRU**, la usada hace más tiempo (el instante más chico).
 2. **Clock:** desde el puntero, si U = 1 la baja a 0 y avanza; si U = 0, esa es la víctima.
 3. **Clock mejorado:**
    - vuelta 1: busca (0,0) **sin tocar bits**, recorriendo todos los frames desde el puntero;
