@@ -228,6 +228,43 @@ preguntas:
     justificacion: |
       En **segmentación paginada** los segmentos se reparten en frames de tamaño fijo: cualquier
       frame libre sirve y no hay hueco que elegir. En segmentación pura y particiones dinámicas, sí.
+  - enunciado: '(2R 2C2026, desarrollo 3) Comparando **particionamiento dinámico**, **paginación** y **segmentación paginada**: ¿qué estructuras requieren y cuántos accesos a memoria hacen para traducir (sin TLB)?'
+    opciones:
+    - texto: 'Dinámico: base/límite y huecos, 1 acceso. Paginación: tabla de páginas, 2. Segmentación paginada: tabla de segmentos y de páginas, 3'
+      explicacion: Correcta.
+    - texto: 'Los tres necesitan una tabla por proceso y hacen 2 accesos: la tabla y el dato'
+      explicacion: 'El dinámico traduce con registros (base + desplazamiento), sin leer ninguna tabla en memoria; la segmentación paginada lee dos tablas.'
+    - texto: 'Dinámico: tabla de segmentos, 2 accesos. Paginación: tabla de páginas, 2 accesos. Segmentación paginada: una sola tabla combinada, 2 accesos'
+      explicacion: 'El dinámico no tiene tabla de segmentos, y la segmentación paginada tiene dos niveles de tablas.'
+    - texto: 'Dinámico: 3 accesos por la búsqueda del hueco. Paginación: 1 acceso. Segmentación paginada: 2 accesos'
+      explicacion: 'La búsqueda del hueco es al cargar el proceso, no en cada traducción.'
+    correcta: 0
+    justificacion: |
+      | | Estructuras | Accesos para traducir |
+      | --- | --- | --- |
+      | Particionamiento dinámico | Registros base y límite (en el PCB) y la lista de huecos libres | 1: el dato (base + desplazamiento lo calcula el hardware) |
+      | Paginación | Una tabla de páginas por proceso y la tabla/bitmap de frames libres | 2: tabla de páginas + dato |
+      | Segmentación paginada | Tabla de segmentos por proceso, una tabla de páginas por segmento y frames libres | 3: tabla de segmentos + tabla de páginas + dato |
+
+      Con TLB, un acierto se saltea las tablas.
+  - enunciado: '(2R 2C2026, desarrollo 3) Comparando **particionamiento dinámico**, **paginación** y **segmentación paginada** en **fragmentación** y **overhead**, ¿cuál es correcta?'
+    opciones:
+    - texto: 'Dinámico: externa (compactar). Paginación: interna. Segmentación paginada: interna y más overhead por las dos tablas'
+      explicacion: Correcta.
+    - texto: 'Dinámico: interna, porque redondea al tamaño de partición. Paginación: externa. Segmentación paginada: las dos'
+      explicacion: 'Están invertidas: el dinámico mide lo que pide el proceso, y las páginas son fijas.'
+    - texto: 'Los tres tienen fragmentación externa, porque los procesos entran y salen de memoria todo el tiempo'
+      explicacion: 'Con páginas y frames de tamaño fijo cualquier frame libre sirve: no hay externa.'
+    - texto: 'Segmentación paginada: externa, porque los segmentos tienen tamaño variable; paginación: solo interna'
+      explicacion: 'Los segmentos se cortan en páginas: en memoria solo hay frames fijos.'
+    correcta: 0
+    justificacion: |
+      - **Particionamiento dinámico:** cada proceso ocupa exactamente lo que pide (sin interna), pero
+        entre procesos quedan huecos: **externa**. Overhead: buscar hueco y **compactar**.
+      - **Paginación:** sin externa (cualquier frame sirve); **interna** en la última página del
+        proceso. Overhead: las tablas de páginas en memoria y el acceso extra.
+      - **Segmentación paginada:** sin externa; **interna** en la última página de **cada segmento**.
+        Es la de más overhead: dos tablas por traducción y más estructuras.
 ---
 
 Este simulacro reúne preguntas de **teoría** de 2dos parciales anteriores (2024 a 2026) sobre

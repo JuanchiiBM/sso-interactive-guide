@@ -273,6 +273,20 @@ preguntas:
 
     Se descartan la **enlazada pura** (muy lenta para leer una sección de un archivo grande) y la **indexada
     pura** (o mucha fragmentación interna, o un índice que no alcanza para los grandes).
+- enunciado: '(2R 2C2026, teoría 1c) ¿Cuál es el **único** mecanismo de asignación de bloques/clusters que podría tener **fragmentación externa**?'
+  opciones:
+  - texto: 'Enlazada'
+    explicacion: 'Cada bloque puede estar en cualquier lado: cualquier bloque libre sirve.'
+  - texto: 'Indexada'
+    explicacion: 'Igual que la enlazada: los bloques no tienen que estar juntos.'
+  - texto: 'Contigua'
+    explicacion: Correcta.
+  - texto: 'FAT'
+    explicacion: 'FAT es una enlazada con la tabla aparte: no necesita bloques juntos.'
+  correcta: 2
+  justificacion: |
+    La asignación **contigua** necesita que los bloques del archivo estén juntos. Al borrar y crear
+    archivos quedan huecos libres que no alcanzan para un archivo nuevo: **fragmentación externa**.
 ---
 
 Este simulacro reúne preguntas de **teoría** de los segundos parciales (2024 a 2026) sobre **filesystem**:
