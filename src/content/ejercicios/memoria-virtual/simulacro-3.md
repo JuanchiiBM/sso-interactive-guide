@@ -257,6 +257,37 @@ preguntas:
       6. El SO actualiza la tabla de páginas (y la TLB).
       7. El proceso pasa a **listo**.
       8. Cuando ejecuta, **reintenta** la instrucción.
+  - enunciado: '(2R 2C2026, teoría 1a) ¿Cómo se llama el componente de hardware cuyo diseño fue pensado para **agilizar** las traducciones de direcciones de memoria?'
+    opciones:
+    - texto: 'MMU'
+      explicacion: 'La MMU hace la traducción; la que la agiliza es la TLB, una caché dentro de ella.'
+    - texto: 'TLB'
+      explicacion: Correcta.
+    - texto: 'DMA'
+      explicacion: 'El DMA transfiere datos entre dispositivos y memoria sin la CPU.'
+    - texto: 'Tabla de páginas'
+      explicacion: 'Es una estructura en memoria, no un componente de hardware, y es la que se quiere evitar leer.'
+    correcta: 1
+    justificacion: |
+      La **TLB** es una memoria asociativa (caché) con las traducciones página → frame más recientes. Si la
+      página está en la TLB, no hace falta leer la tabla de páginas en memoria.
+  - enunciado: '(2R 2C2026, single choice 2.ii) En un esquema de paginación con memoria virtual, cada entrada de la tabla de páginas debe tener **al menos**:'
+    opciones:
+    - texto: 'Bit de presencia y permisos'
+      explicacion: 'Falta el número de frame, que es lo que se busca.'
+    - texto: 'Frame, bit de modificado y bit de presencia'
+      explicacion: Correcta.
+    - texto: 'Número de página y bit de modificado'
+      explicacion: 'El número de página es el índice de la tabla: no se guarda en la entrada.'
+    - texto: 'Permisos, número de frame y bit de presencia'
+      explicacion: 'Los permisos son opcionales; el bit M hace falta para saber si escribir la víctima.'
+    correcta: 1
+    justificacion: |
+      - **Frame:** el resultado de la traducción.
+      - **P:** con memoria virtual, una página puede no estar en memoria.
+      - **M:** al reemplazar, dice si hay que escribir la página a disco.
+
+      La página no se guarda: es la posición de la entrada en la tabla.
 ---
 
 Este simulacro reúne preguntas de **teoría** de 2dos parciales anteriores (2024 a 2026) sobre

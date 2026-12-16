@@ -194,6 +194,21 @@ preguntas:
       - **Memoria virtual:** el bit de validez se reemplaza por el de **presencia** (está o no en
         RAM) y se agregan el bit de **modificado** y los datos que pida el algoritmo de reemplazo:
         instante de carga, de última referencia y/o bit de **uso**.
+  - enunciado: '(2R 2C2026, teoría 1b) ¿Cuál es el algoritmo de reemplazo que, por su diseño, intenta disminuir los accesos a disco para actualizar páginas modificadas?'
+    opciones:
+    - texto: 'LRU (Least Recently Used)'
+      explicacion: 'LRU mira cuándo se usó cada página, no si está modificada.'
+    - texto: 'Clock (segunda oportunidad)'
+      explicacion: 'El Clock simple solo mira el bit de uso.'
+    - texto: 'Clock mejorado'
+      explicacion: Correcta.
+    - texto: 'FIFO (primera en entrar)'
+      explicacion: 'FIFO solo mira el orden de llegada.'
+    correcta: 2
+    justificacion: |
+      El **Clock mejorado** (modificado) mira los bits **U y M**: primero busca víctimas (0,0) y después
+      (0,1). Prefiere sacar páginas **no modificadas**, que no hay que escribir a disco antes de
+      reemplazarlas.
 ---
 
 Este simulacro reúne preguntas de **teoría** de 2dos parciales anteriores (2024 a 2026) sobre

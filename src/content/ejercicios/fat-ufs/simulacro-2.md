@@ -325,6 +325,43 @@ preguntas:
     El inodo **392584** tiene contador **3**: son los tres hard links `/home/alumnos/parcial.txt`,
     `/home/alumnos/notas1.txt` y `/home/docente/parcial.txt`. El archivo se elimina del todo cuando el
     contador llega a 0, o sea al borrar **esas tres** entradas. El soft link no cuenta.
+- enunciado: '(2R 2C2026, single choice 2.iii) Un hard link…'
+  opciones:
+  - texto: 'Es un archivo especial que almacena la ruta del archivo "original"'
+    explicacion: 'Eso es un soft link.'
+  - texto: 'Queda inservible al eliminar el archivo "original"'
+    explicacion: 'Le pasa al soft link. Con un hard link, el inodo sigue mientras quede alguna entrada.'
+  - texto: 'Adiciona una entrada de directorio que apunta al inodo "original"'
+    explicacion: Correcta.
+  - texto: 'Es útil para referenciar archivos de otro filesystem siempre y cuando éste sea EXT'
+    explicacion: 'El número de inodo solo vale dentro de su volumen.'
+  correcta: 2
+  justificacion: |
+    Un hard link es una **entrada de directorio nueva** con el **mismo número de inodo**, y suma 1 al
+    contador de links del inodo. No hay un "original": todas las entradas valen lo mismo.
+- enunciado: '(2R 2C2026, desarrollo 4) Al **copiar** un archivo completo de un filesystem EXT2 a **otro** del mismo tipo, ¿qué hace el SO en el filesystem **destino**?'
+  opciones:
+  - texto: 'Agrega una entrada de directorio con el número de inodo del archivo original y le suma 1 a su contador de links'
+    explicacion: 'Eso es un hard link, y no se puede entre filesystems distintos.'
+  - texto: 'Toma un inodo y bloques libres de sus bitmaps, copia los datos, carga los punteros y crea la entrada en el directorio destino'
+    explicacion: Correcta.
+  - texto: 'Copia el inodo original tal cual, con sus punteros, y después copia los bloques'
+    explicacion: 'Los punteros del original apuntan a bloques del otro filesystem: hay que pedir bloques nuevos.'
+  - texto: 'Solo copia los bloques de datos: el inodo y la entrada de directorio se crean recién cuando alguien abre el archivo'
+    explicacion: 'Sin inodo ni entrada, los bloques no pertenecerían a ningún archivo.'
+  correcta: 1
+  justificacion: |
+    Es un **archivo nuevo** en otro filesystem:
+
+    1. **Origen:** recorre la ruta (directorios), lee el inodo y lee los bloques de punteros y de datos.
+    2. **Destino:** busca un **inodo libre** (bitmap de inodos) y lo inicializa: permisos, dueño,
+       tamaño, fechas.
+    3. Busca **bloques libres** (bitmap de bloques) para los datos y para los punteros que hagan falta,
+       y los marca como ocupados.
+    4. Escribe los datos y carga los **punteros** en el inodo.
+    5. Agrega la **entrada de directorio** (nombre → nuevo inodo) en el directorio destino.
+
+    También se actualizan los contadores de libres (superbloque y descriptores de grupo).
 ---
 
 Este simulacro reúne preguntas de **teoría** de los segundos parciales (2024 a 2026) sobre **hard links y

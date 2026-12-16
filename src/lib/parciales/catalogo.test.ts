@@ -66,7 +66,7 @@ describe('citas de examen', () => {
 
 const codigos = (numero: 1 | 2) => parciales.filter((p) => p.numero === numero).map((p) => p.codigo)
 
-describe('los 29 parciales del relevamiento', () => {
+describe('los 30 parciales del relevamiento', () => {
   it('del 1er parcial son 14, en orden cronológico', () => {
     expect(codigos(1)).toEqual([
       '1P 1C2024 TM',
@@ -86,14 +86,15 @@ describe('los 29 parciales del relevamiento', () => {
     ])
   })
 
-  it('del 2do parcial son 15, en orden cronológico', () => {
-    expect(codigos(2)).toEqual(
-      ['1C2024', '2C2024', '1C2025', '2C2025', '1C2026'].flatMap((c) => [
+  it('del 2do parcial son 16, en orden cronológico', () => {
+    expect(codigos(2)).toEqual([
+      ...['1C2024', '2C2024', '1C2025', '2C2025', '1C2026'].flatMap((c) => [
         `2P ${c} TM`,
         `2P ${c} TT`,
         `2R ${c}`,
       ]),
-    )
+      '2R 2C2026',
+    ])
   })
 
   it('cada uno tiene teoría y práctica', () => {

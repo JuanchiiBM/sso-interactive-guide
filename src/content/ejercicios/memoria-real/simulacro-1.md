@@ -220,6 +220,21 @@ preguntas:
       tabla de páginas tiene una entrada por página: es demasiado grande para registros de la CPU y
       vive en memoria. Sin ayuda, cada acceso necesitaría **leer la tabla y después el dato**. La
       **TLB** guarda las traducciones recientes y evita la mayoría de esas lecturas.
+  - enunciado: '(2R 2C2026, single choice 2.i) El algoritmo **Worst Fit** en un esquema de particionamiento dinámico es una buena opción cuando se busca…'
+    opciones:
+    - texto: 'Minimizar el tiempo de búsqueda asignando el hueco libre'
+      explicacion: 'Worst Fit recorre todos los huecos para encontrar el más grande: no es el más rápido (ese es First Fit).'
+    - texto: 'Eliminar la fragmentación interna dentro de las particiones'
+      explicacion: 'Las particiones dinámicas ya no tienen fragmentación interna, con cualquier algoritmo.'
+    - texto: 'Garantizar que no sea necesario compactar la memoria'
+      explicacion: 'Ningún algoritmo de ubicación evita la fragmentación externa: puede hacer falta compactar igual.'
+    - texto: 'Evitar dejar un sobrante inutilizable'
+      explicacion: Correcta.
+    correcta: 3
+    justificacion: |
+      Worst Fit asigna el **hueco más grande**. Así, lo que sobra después de asignar también es grande y
+      se puede usar para otro proceso, en vez de quedar un hueco chiquito que no le sirve a nadie (lo que
+      tiende a pasar con Best Fit).
 ---
 
 Este simulacro reúne preguntas de **teoría** de 2dos parciales anteriores (2024 a 2026) sobre

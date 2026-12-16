@@ -2,12 +2,12 @@
 tipo: modulo
 aliases: [simulacros, 2do parcial, segundo parcial, crearCalculoExamen, puntajeCalculo, simulacro, parciales simulados, examen, modo examen, nota, cronómetro, parcial real, ItemExamen, crearMCExamen, crearSemaforosExamen, crearSimuladorExamen, puntaje, banda, ocultar, oculto, EXAMENES_OCULTOS, ocultarExamenes, examen no publicado]
 tags: [moc, simulacros, examen]
-actualizado: 2026-11-10
+actualizado: 2026-12-16
 ---
 
 # Simulacros
 
-Cada parcial real (1er parcial: 13 publicados + 1 oculto; 2do parcial: 15) como un examen con reloj: teoría y práctica juntas, sin
+Cada parcial real (1er parcial: 13 publicados + 1 oculto; 2do parcial: 16, el último es el 2R 2C2026, cargado de una foto del examen y sin resolución oficial) como un examen con reloj: teoría y práctica juntas, sin
 feedback hasta **Finalizar**, con nota y el mejor resultado guardado en el navegador.
 
 **Ubicación:**
@@ -120,7 +120,7 @@ resultado y los puntos arriba del ítem. No hay tabla de resumen: se decidió ma
 - **La card se pinta con un script inline** en `simulacros/index.astro` que duplica la lógica de
   `banda`, `formatearNota` y `formatearTiempo`, para no parpadear. Si cambia una, cambiar las dos.
 - **Los tests cuentan los parciales por número:** `catalogo.test.ts` fija los 14 códigos del 1er
-  parcial y los 15 del 2do. Un examen nuevo (o publicar uno oculto) exige actualizar esas listas.
+  parcial y los 16 del 2do. Un examen nuevo (o publicar uno oculto) exige actualizar esas listas.
 
 **Conectado con:** [[Patrón — Desafío antes de la Resolución]] (el modo práctica de los mismos
 componentes), [[Verificador de Semáforos]], [[Simulador de Planificación]], [[Home]].

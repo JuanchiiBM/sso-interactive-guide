@@ -228,6 +228,49 @@ preguntas:
     inodos en uso (según el bitmap de inodos), se siguen sus punteros directos e indirectos y se marca en un
     **bitmap nuevo, inicializado en 0**, cada bloque encontrado: los de datos y también los **bloques de
     punteros**.
+- enunciado: '(2R 2C2026, teoría 1d) ¿Qué estructura consultan los filesystems de tipo **FAT** para buscar bloques libres?'
+  opciones:
+  - texto: 'El bitmap de bloques'
+    explicacion: 'Eso es de ext2; FAT no tiene bitmap.'
+  - texto: 'La tabla FAT'
+    explicacion: Correcta.
+  - texto: 'El superbloque'
+    explicacion: 'FAT no tiene superbloque; el boot sector solo describe el volumen.'
+  - texto: 'La entrada de directorio'
+    explicacion: 'Solo tiene los datos de un archivo.'
+  correcta: 1
+  justificacion: |
+    La **tabla FAT** tiene una entrada por cluster: si vale **0**, el cluster está **libre**. Para
+    encontrar uno libre se recorre la tabla buscando una entrada en 0.
+- enunciado: '(2R 2C2026, single choice 2.iv) En un filesystem tipo EXT, ¿dónde se almacena el **nombre** del archivo?'
+  opciones:
+  - texto: 'En la entrada de directorio'
+    explicacion: Correcta.
+  - texto: 'En el inodo'
+    explicacion: 'El inodo no tiene nombre: varios hard links (con nombres distintos) comparten el mismo.'
+  - texto: 'En el superbloque'
+    explicacion: 'El superbloque describe al filesystem entero.'
+  - texto: 'En el primer bloque del archivo'
+    explicacion: 'Los bloques de datos tienen solo el contenido.'
+  correcta: 0
+  justificacion: |
+    La entrada de directorio de ext2 es **nombre → número de inodo**. Como el nombre está en el
+    directorio y no en el inodo, un mismo archivo puede tener varios nombres (hard links).
+- enunciado: '(2R 2C2026, desarrollo 5) ¿Qué mecanismo usan los filesystems **FAT** para mantener la **integridad** del filesystem?'
+  opciones:
+  - texto: 'Un journal donde se anota cada operación antes de hacerla en disco'
+    explicacion: 'Eso es de ext3/ext4 o NTFS; FAT no tiene journal.'
+  - texto: 'Dos copias de la tabla FAT: cada cambio se escribe en las dos'
+    explicacion: Correcta.
+  - texto: 'Un bitmap de clusters libres que se compara con la tabla FAT'
+    explicacion: 'FAT no tiene bitmap: los libres están en la misma tabla.'
+  - texto: 'Copias del superbloque en cada grupo de bloques'
+    explicacion: 'Eso es de ext2.'
+  correcta: 1
+  justificacion: |
+    FAT guarda **dos copias de la tabla FAT** en el volumen. Cada modificación se escribe en las dos. Si
+    una copia se corrompe (por ejemplo, un corte de luz a mitad de una escritura), se puede comparar con
+    la otra y recuperar la información de los clusters. Es lo que usan herramientas como `chkdsk`.
 ---
 
 Este simulacro reúne preguntas de **teoría** de los segundos parciales (2024 a 2026) sobre **FAT y

@@ -97,8 +97,8 @@ function gantt(sim: Simulacion): number {
 }
 
 describe('la resolución de referencia saca 10 en cada simulacro', { timeout: 120_000 }, () => {
-  it('están los 29 parciales', () => {
-    expect(parciales).toHaveLength(29)
+  it('están los 30 parciales', () => {
+    expect(parciales).toHaveLength(30)
   })
 
   it.each(parciales.map((p) => ({ titulo: p.titulo, parcial: p })))('$titulo', ({ parcial }) => {
